@@ -3,9 +3,11 @@ import { cookies } from "next/headers";
 
 export async function getMyToken(){
     const cookie= await cookies()
-    const myToken = cookie.get("next-auth.session-token")?.value
+    const myToken = cookie.get("next-auth.session-token")?.value || cookie.get("__Secure-next-auth.session-token")?.value;
+    if (!myToken) return null;
+
     const decodedToken = await decode({token :myToken , secret:process.env.NEXTAUTH_SECRET!})
-    const token = decodedToken?.routeToken
-    console.log("00000000000000",token)
+    const token = decodedToken?.routeToken || null;
+    
     return token
 }
